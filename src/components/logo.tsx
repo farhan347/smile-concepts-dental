@@ -65,11 +65,11 @@ export function SmileConceptsLogo({
           </span>
           <span
             className={cn(
-              "text-[10px] font-medium uppercase tracking-[0.16em] mt-1",
+              "text-[11px] font-normal mt-1",
               invert ? "text-white/70" : "text-muted-foreground"
             )}
           >
-            Dental Clinic · Mumbai
+            Dental clinic, Mumbai
           </span>
         </span>
       )}

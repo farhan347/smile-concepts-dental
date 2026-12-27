@@ -15,15 +15,15 @@ export default function AboutPage() {
   return (
     <div className="pb-24">
       {/* Header */}
-      <section className="bg-gradient-to-b from-soft-cream to-background border-b border-border">
+      <section className="bg-background border-b border-border">
         <div className="mx-auto max-w-6xl px-5 sm:px-8 py-16 lg:py-20">
           <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
             <Reveal className="lg:col-span-6 space-y-5">
-              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-primary">
-                Our Story · Since {CLINIC_INFO.founded}
+              <p className="text-xs font-medium text-primary-dark">
+                Our story · Since {CLINIC_INFO.founded}
               </p>
-              <h1 className="text-4xl sm:text-5xl font-medium tracking-tight text-ink">
-                Built on warmth, craft, and clinical precision.
+              <h1 className="text-4xl sm:text-5xl font-medium tracking-[-0.025em] text-ink">
+                Built on warmth, craft, and clinical precision
               </h1>
               <p className="text-base sm:text-lg leading-relaxed text-muted-foreground">
                 Founded in {CLINIC_INFO.founded} in {CLINIC_INFO.neighborhood},
@@ -50,11 +50,11 @@ export default function AboutPage() {
       {/* Founders profiles */}
       <section className="mx-auto max-w-6xl px-5 sm:px-8 py-20 space-y-12">
         <Reveal className="space-y-2 max-w-2xl">
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-primary">
-            Founders &amp; Lead Dentists
+          <p className="text-xs font-medium text-primary-dark">
+            Founders &amp; lead dentists
           </p>
-          <h2 className="text-3xl sm:text-4xl font-medium tracking-tight text-ink">
-            Care led personally by our founding doctors.
+          <h2 className="text-3xl sm:text-4xl font-medium tracking-[-0.02em] text-ink">
+            Care led personally by our founding doctors
           </h2>
         </Reveal>
 

@@ -22,8 +22,7 @@ export function Footer() {
             <p className="text-sm leading-relaxed text-white/75 max-w-sm">
               {CLINIC_INFO.tagline}
             </p>
-            <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-xs text-white/80">
-              <span className="h-2 w-2 rounded-full bg-accent" />
+            <div className="inline-flex items-center gap-2 rounded-[8px] border border-white/15 bg-white/5 px-3 py-1.5 text-xs text-white/80">
               Est. {CLINIC_INFO.founded} · {CLINIC_INFO.neighborhood}
             </div>
           </div>

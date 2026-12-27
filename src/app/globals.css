@@ -2,51 +2,52 @@
 
 :root {
   /* Smile Concepts brand palette (#0B968F teal + #9DCE23 lime)
-     styled with Culture Amp's warm, calm, editorial softness */
-  --background: #fcfdfc;
-  --foreground: #0e2423;
+     with quiet warm-mineral neutrals and hairline borders */
+  --background: #f9faf8;
+  --foreground: #142221;
 
   --card: #ffffff;
-  --card-foreground: #0e2423;
+  --card-foreground: #142221;
 
   --popover: #ffffff;
-  --popover-foreground: #0e2423;
+  --popover-foreground: #142221;
 
   /* Primary: Smile Concepts Teal */
   --primary: #0b968f;
   --primary-dark: #076c67;
   --primary-foreground: #ffffff;
 
-  /* Deep editorial ink for strong CTAs & footer */
-  --ink: #0a2a29;
-  --ink-foreground: #f6fbfa;
+  /* Deep editorial ink for primary structure & footer */
+  --ink: #0f2423;
+  --ink-foreground: #f4f7f6;
 
-  /* Soft surface tones */
-  --secondary: #f1f7f6;
-  --secondary-foreground: #0e2423;
+  /* Quiet surface ramp */
+  --secondary: #f1f4f3;
+  --secondary-foreground: #142221;
 
-  --muted: #f2f6f4;
-  --muted-foreground: #4c6361;
+  --muted: #eef2f1;
+  --muted-foreground: #4f605e;
 
-  /* Accent: Smile Concepts Fresh Lime */
+  /* Signature accent: Smile Concepts Lime (used sparingly) */
   --accent: #9dce23;
-  --accent-dark: #7ba615;
-  --accent-foreground: #0e2423;
+  --accent-dark: #6f9612;
+  --accent-foreground: #142221;
 
-  /* Culture Amp–inspired pastel section washes tuned to clinic hues */
-  --soft-teal: #e6f4f3;
-  --soft-lime: #f1f7df;
-  --soft-cream: #faf8f2;
-  --soft-sky: #ebf4f7;
+  /* Tinted soft panels (restrained saturation) */
+  --soft-teal: #eaf3f2;
+  --soft-lime: #f2f6e6;
+  --soft-cream: #f6f4ef;
+  --soft-sky: #eef3f5;
 
   --destructive: #c0392b;
   --destructive-foreground: #ffffff;
 
-  --border: #dce7e5;
-  --input: #dce7e5;
+  --border: rgba(20, 34, 33, 0.09);
+  --input: rgba(20, 34, 33, 0.12);
   --ring: #0b968f;
 
-  --radius: 0.875rem;
+  --radius: 0.75rem;
+  --ease-unslop: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @theme inline {
@@ -120,4 +121,12 @@ h3,
   .animate-marquee-rtl {
     animation: none;
   }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }

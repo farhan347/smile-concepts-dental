@@ -42,10 +42,10 @@ export function Navbar() {
                 key={link.href}
                 href={link.href}
                 className={cn(
-                  "rounded-full px-4 py-2 text-sm font-medium transition-colors",
+                  "rounded-[10px] px-3.5 py-2 text-sm font-medium transition-colors duration-150",
                   active
-                    ? "bg-soft-teal text-primary-dark"
-                    : "text-muted-foreground hover:text-ink hover:bg-secondary"
+                    ? "bg-secondary text-ink"
+                    : "text-muted-foreground hover:text-ink hover:bg-secondary/70"
                 )}
               >
                 {link.label}
@@ -57,10 +57,10 @@ export function Navbar() {
         <div className="hidden md:flex items-center gap-3">
           <Link
             href="/contact"
-            className="inline-flex items-center gap-1.5 rounded-full bg-ink px-5 py-2.5 text-sm font-medium text-white transition-all hover:bg-primary hover:-translate-y-0.5 shadow-sm"
+            className="inline-flex items-center gap-1.5 rounded-[10px] bg-ink px-4 py-2.5 text-sm font-medium text-white transition-[background-color,transform] duration-150 hover:bg-primary-dark active:scale-[0.98]"
           >
-            Visit Clinic
-            <ArrowUpRight className="h-4 w-4 text-accent" />
+            Visit clinic
+            <ArrowUpRight className="h-4 w-4 text-accent" strokeWidth={1.6} />
           </Link>
         </div>
 
@@ -104,10 +104,10 @@ export function Navbar() {
             <Link
               href="/contact"
               onClick={() => setOpen(false)}
-              className="mt-3 inline-flex items-center justify-center gap-1.5 rounded-full bg-ink px-5 py-3 text-sm font-medium text-white"
+              className="mt-3 inline-flex items-center justify-center gap-1.5 rounded-[10px] bg-ink px-5 py-3 text-sm font-medium text-white transition-colors duration-150 hover:bg-primary-dark"
             >
-              Visit Clinic
-              <ArrowUpRight className="h-4 w-4 text-accent" />
+              Visit clinic
+              <ArrowUpRight className="h-4 w-4 text-accent" strokeWidth={1.6} />
             </Link>
           </nav>
         </div>

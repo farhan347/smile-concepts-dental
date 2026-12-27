@@ -4,6 +4,7 @@ import { ArrowRight } from "lucide-react";
 import { CLINIC_INFO } from "@/data/clinic";
 import { Reveal } from "@/components/reveal";
 import { ServiceIcon } from "@/components/service-icon";
+import { ExpandableServiceCard } from "@/components/expandable-service-card";
 
 export const metadata: Metadata = {
   title: "Treatments & Services",
@@ -15,14 +16,14 @@ export default function ServicesPage() {
   return (
     <div className="pb-24">
       {/* Page header */}
-      <section className="bg-gradient-to-b from-soft-teal/70 to-background border-b border-border">
+      <section className="bg-background border-b border-border">
         <div className="mx-auto max-w-6xl px-5 sm:px-8 py-16 lg:py-20">
           <Reveal className="max-w-3xl space-y-4">
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-primary">
-              Treatments &amp; Services
+            <p className="text-xs font-medium text-primary-dark">
+              Treatments &amp; services
             </p>
-            <h1 className="text-4xl sm:text-5xl font-medium tracking-tight text-ink">
-              Comprehensive dental care, tailored to you.
+            <h1 className="text-4xl sm:text-5xl font-medium tracking-[-0.025em] text-ink">
+              Comprehensive dental care, tailored to you
             </h1>
             <p className="text-base sm:text-lg leading-relaxed text-muted-foreground">
               From routine Swiss GBT hygiene to full-arch implant
@@ -36,7 +37,7 @@ export default function ServicesPage() {
                 <a
                   key={cat.slug}
                   href={`#${cat.slug}`}
-                  className="rounded-full border border-border bg-white px-4 py-1.5 text-xs font-medium text-ink transition-colors hover:border-primary hover:text-primary-dark"
+                  className="rounded-[10px] border border-border bg-white px-3.5 py-1.5 text-xs font-medium text-ink transition-colors duration-150 hover:border-ink/25 hover:bg-secondary"
                 >
                   {cat.title}
                 </a>
@@ -69,19 +70,17 @@ export default function ServicesPage() {
                 </p>
               </Reveal>
 
-              <div className="lg:col-span-8 grid gap-4 sm:grid-cols-2">
+              <div className="lg:col-span-8 grid gap-4 sm:grid-cols-2 items-start">
                 {cat.treatments.map((t, idx) => (
                   <Reveal key={t.name} delay={idx * 0.04}>
-                    <div
-                      className={`h-full rounded-2xl border border-border ${cat.tint}/55 p-6 transition-colors hover:bg-white hover:border-primary/30`}
-                    >
-                      <h3 className="font-serif text-lg font-medium text-ink">
-                        {t.name}
-                      </h3>
-                      <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                        {t.detail}
-                      </p>
-                    </div>
+                    <ExpandableServiceCard
+                      name={t.name}
+                      detail={t.detail}
+                      visits={t.visits}
+                      idealFor={t.idealFor}
+                      comfort={t.comfort}
+                      tint={cat.tint}
+                    />
                   </Reveal>
                 ))}
               </div>

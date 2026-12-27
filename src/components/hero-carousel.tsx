@@ -14,12 +14,32 @@ export interface HeroSlide {
 
 const DEFAULT_SLIDES: HeroSlide[] = [
   {
-    src: "/images/hero-smile.jpg",
-    alt: "Smiling patients representing calm boutique care at Smile Concepts",
+    src: "/images/hero/patient-01.jpg",
+    alt: "Dr. Nitesh Motwani and team with a smiling guest at Smile Concepts",
   },
   {
-    src: "/images/clinic-suite.jpg",
-    alt: "Sunlit boutique dental studio suite at Smile Concepts",
+    src: "/images/hero/patient-02.jpg",
+    alt: "Happy patient with Dr. Nitesh Motwani at Smile Concepts",
+  },
+  {
+    src: "/images/hero/patient-03.jpg",
+    alt: "Dr. Nitesh Motwani with a smiling guest in front of the clinic wall",
+  },
+  {
+    src: "/images/hero/patient-04.jpg",
+    alt: "Smile Concepts doctors welcoming happy guests at the clinic",
+  },
+  {
+    src: "/images/hero/patient-05.jpg",
+    alt: "Dr. Nitesh Motwani with a smiling guest at Smile Concepts Mumbai",
+  },
+  {
+    src: "/images/hero/patient-06.jpg",
+    alt: "Dr. Nitesh Motwani with guests in the Smile Concepts lounge",
+  },
+  {
+    src: "/images/hero/patient-07.jpg",
+    alt: "Dr. Nitesh Motwani and guest by the clinic awards shelf",
   },
 ];
 
@@ -75,7 +95,7 @@ export function HeroCarousel({
               fill
               priority={index === 0}
               sizes="(max-width: 1024px) 100vw, 50vw"
-              className="object-cover"
+              className="object-cover object-top"
             />
           </motion.div>
         </AnimatePresence>
@@ -110,7 +130,7 @@ export function HeroCarousel({
 
         {/* Dot indicators */}
         {count > 1 && (
-          <div className="absolute bottom-4 right-5 flex items-center gap-2">
+          <div className="absolute bottom-4 right-4 flex items-center gap-1.5">
             {slides.map((slide, i) => {
               const active = i === index;
               return (
@@ -121,10 +141,10 @@ export function HeroCarousel({
                   aria-label={`Go to slide ${i + 1}`}
                   aria-current={active ? "true" : undefined}
                   className={cn(
-                    "h-2.5 rounded-full transition-all duration-300",
+                    "h-2 rounded-full transition-all duration-300",
                     active
-                      ? "w-7 bg-accent shadow-xs"
-                      : "w-2.5 bg-white/75 hover:bg-white"
+                      ? "w-5 bg-accent shadow-xs"
+                      : "w-2 bg-white/75 hover:bg-white"
                   )}
                 />
               );

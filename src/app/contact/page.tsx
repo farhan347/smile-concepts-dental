@@ -12,14 +12,14 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <div className="pb-24">
-      <section className="bg-gradient-to-b from-soft-teal/70 to-background border-b border-border">
+      <section className="bg-background border-b border-border">
         <div className="mx-auto max-w-6xl px-5 sm:px-8 py-16 lg:py-20">
           <Reveal className="max-w-3xl space-y-4">
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-primary">
-              Contact &amp; Location
+            <p className="text-xs font-medium text-primary-dark">
+              Contact &amp; location
             </p>
-            <h1 className="text-4xl sm:text-5xl font-medium tracking-tight text-ink">
-              Find us in Lokhandwala, Andheri West.
+            <h1 className="text-4xl sm:text-5xl font-medium tracking-[-0.025em] text-ink">
+              Find us in Lokhandwala, Andheri West
             </h1>
             <p className="text-base sm:text-lg leading-relaxed text-muted-foreground">
               Reach our clinic directly by phone or email, or stop by our
@@ -136,17 +136,31 @@ export default function ContactPage() {
           </Reveal>
         </div>
 
-        {/* Calm map placeholder card */}
-        <Reveal delay={0.15} className="mt-10">
-          <div className="rounded-[2rem] border border-dashed border-primary/35 bg-secondary/50 p-10 sm:p-14 text-center space-y-2">
-            <p className="font-serif text-xl font-medium text-ink">
-              Map Embed Placeholder
+        {/* Live Google Map Embed */}
+        <Reveal delay={0.15} className="mt-10 space-y-3">
+          <div className="overflow-hidden rounded-[2rem] border border-border bg-white shadow-sm">
+            <iframe
+              title="Smile Concepts Dental Clinic Location Map"
+              src="https://www.google.com/maps?q=Vastu+Precinct,+Lokhandwala+Complex+Road,+Andheri+West,+Mumbai+400053&output=embed"
+              width="100%"
+              height="380"
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              className="block w-full border-0"
+            />
+          </div>
+          <div className="flex items-center justify-between flex-wrap gap-2 px-1">
+            <p className="text-xs text-muted-foreground">
+              Opposite Mercedes Showroom · Shastri Nagar, Andheri West, Mumbai
             </p>
-            <p className="text-sm text-muted-foreground max-w-lg mx-auto">
-              Drop in your Google Maps embed URL for{" "}
-              <strong>Vastu Precinct, Lokhandwala Complex</strong> whenever
-              you&apos;re ready to go live.
-            </p>
+            <a
+              href="https://www.google.com/maps/search/?api=1&query=Vastu+Precinct+Lokhandwala+Complex+Road+Andheri+West+Mumbai+400053"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-xs font-medium text-primary-dark hover:underline"
+            >
+              Open in Google Maps →
+            </a>
           </div>
         </Reveal>
       </section>

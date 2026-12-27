@@ -2,8 +2,9 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { Sparkles } from "lucide-react";
+import { Sparkles, MoveHorizontal } from "lucide-react";
 import { CLINIC_INFO } from "@/data/clinic";
+import { CompareSlider } from "@/components/ui/xevrion-compare-slider";
 import { cn } from "@/lib/utils";
 
 const CATEGORIES = [
@@ -25,23 +26,30 @@ export function GalleryGrid() {
 
   return (
     <div className="space-y-10">
-      {/* Filter pills */}
-      <div className="flex flex-wrap gap-2">
-        {CATEGORIES.map((cat) => (
-          <button
-            key={cat}
-            type="button"
-            onClick={() => setSelected(cat)}
-            className={cn(
-              "rounded-full px-4 py-2 text-sm font-medium transition-colors border",
-              selected === cat
-                ? "bg-ink text-white border-ink"
-                : "bg-white text-muted-foreground border-border hover:border-primary/40 hover:text-ink"
-            )}
-          >
-            {cat}
-          </button>
-        ))}
+      {/* Filter pills + hint */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="flex flex-wrap gap-2">
+          {CATEGORIES.map((cat) => (
+            <button
+              key={cat}
+              type="button"
+              onClick={() => setSelected(cat)}
+              className={cn(
+                "rounded-[10px] px-3.5 py-2 text-sm font-medium transition-colors duration-150 border",
+                selected === cat
+                  ? "bg-ink text-white border-ink"
+                  : "bg-white text-muted-foreground border-border hover:border-ink/25 hover:text-ink"
+              )}
+            >
+              {cat}
+            </button>
+          ))}
+        </div>
+
+        <p className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground shrink-0">
+          <MoveHorizontal className="h-3.5 w-3.5 text-primary" />
+          Drag any divider to compare Before &amp; After
+        </p>
       </div>
 
       {/* Cards grid */}
@@ -49,39 +57,49 @@ export function GalleryGrid() {
         {filtered.map((item) => (
           <article
             key={item.id}
-            className="flex flex-col overflow-hidden rounded-3xl border border-border bg-card transition-all hover:-translate-y-1 hover:shadow-md"
+            className="flex flex-col overflow-hidden rounded-2xl border border-border bg-card transition-colors duration-150 hover:border-ink/20"
           >
             {"image" in item && item.image ? (
-              <div className="overflow-hidden border-b border-border">
+              <div className="relative h-[260px] w-full overflow-hidden border-b border-border">
                 <Image
                   src={item.image}
                   alt={item.title}
-                  width={900}
-                  height={600}
-                  className="aspect-[16/10] w-full object-cover"
+                  fill
+                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                  className="object-cover"
                 />
               </div>
             ) : (
-              <div
-                className={`grid grid-cols-2 border-b border-border ${item.tint}`}
-              >
-                <div className="flex flex-col justify-between p-4 aspect-[4/3] border-r border-ink/10 bg-white/45">
-                  <span className="inline-flex w-fit rounded-full bg-white px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground border border-border">
-                    Before
-                  </span>
-                  <p className="text-xs leading-snug text-muted-foreground">
-                    {"beforeLabel" in item ? item.beforeLabel : ""}
-                  </p>
-                </div>
-                <div className="flex flex-col justify-between p-4 aspect-[4/3]">
-                  <span className="inline-flex w-fit items-center gap-1 rounded-full bg-primary px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-white">
-                    <Sparkles className="h-2.5 w-2.5" />
-                    After
-                  </span>
-                  <p className="text-xs leading-snug text-ink/85 font-medium">
-                    {"afterLabel" in item ? item.afterLabel : ""}
-                  </p>
-                </div>
+              <div className="border-b border-border">
+                <CompareSlider
+                  label={`Compare before and after for ${item.title}`}
+                  initial={0.5}
+                  before={
+                    <div className="flex h-full w-full flex-col items-start justify-end bg-gradient-to-br from-slate-200 via-slate-100 to-stone-200 p-6">
+                      <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                        Before treatment
+                      </span>
+                      <p className="mt-1.5 text-xs sm:text-sm leading-relaxed text-slate-700 max-w-[85%]">
+                        {"beforeLabel" in item ? item.beforeLabel : ""}
+                      </p>
+                    </div>
+                  }
+                  after={
+                    <div
+                      className={cn(
+                        "flex h-full w-full flex-col items-end justify-end p-6 text-right bg-gradient-to-br from-soft-teal via-white to-soft-lime"
+                      )}
+                    >
+                      <span className="inline-flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wider text-primary-dark">
+                        <Sparkles className="h-3 w-3 text-accent-dark" />
+                        After Smile Concepts
+                      </span>
+                      <p className="mt-1.5 text-xs sm:text-sm font-medium leading-relaxed text-ink max-w-[85%]">
+                        {"afterLabel" in item ? item.afterLabel : ""}
+                      </p>
+                    </div>
+                  }
+                />
               </div>
             )}
 
