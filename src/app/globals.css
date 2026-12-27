@@ -1,0 +1,123 @@
+@import "tailwindcss";
+
+:root {
+  /* Smile Concepts brand palette (#0B968F teal + #9DCE23 lime)
+     styled with Culture Amp's warm, calm, editorial softness */
+  --background: #fcfdfc;
+  --foreground: #0e2423;
+
+  --card: #ffffff;
+  --card-foreground: #0e2423;
+
+  --popover: #ffffff;
+  --popover-foreground: #0e2423;
+
+  /* Primary: Smile Concepts Teal */
+  --primary: #0b968f;
+  --primary-dark: #076c67;
+  --primary-foreground: #ffffff;
+
+  /* Deep editorial ink for strong CTAs & footer */
+  --ink: #0a2a29;
+  --ink-foreground: #f6fbfa;
+
+  /* Soft surface tones */
+  --secondary: #f1f7f6;
+  --secondary-foreground: #0e2423;
+
+  --muted: #f2f6f4;
+  --muted-foreground: #4c6361;
+
+  /* Accent: Smile Concepts Fresh Lime */
+  --accent: #9dce23;
+  --accent-dark: #7ba615;
+  --accent-foreground: #0e2423;
+
+  /* Culture Amp–inspired pastel section washes tuned to clinic hues */
+  --soft-teal: #e6f4f3;
+  --soft-lime: #f1f7df;
+  --soft-cream: #faf8f2;
+  --soft-sky: #ebf4f7;
+
+  --destructive: #c0392b;
+  --destructive-foreground: #ffffff;
+
+  --border: #dce7e5;
+  --input: #dce7e5;
+  --ring: #0b968f;
+
+  --radius: 0.875rem;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-dark: var(--primary-dark);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-ink: var(--ink);
+  --color-ink-foreground: var(--ink-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-dark: var(--accent-dark);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-soft-teal: var(--soft-teal);
+  --color-soft-lime: var(--soft-lime);
+  --color-soft-cream: var(--soft-cream);
+  --color-soft-sky: var(--soft-sky);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --font-sans: var(--font-inter), "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-fraunces), "Fraunces", ui-serif, Georgia, serif;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+h1,
+h2,
+h3,
+.font-display {
+  font-family: var(--font-fraunces), "Fraunces", ui-serif, Georgia, serif;
+}
+
+@keyframes marquee-rtl {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee-rtl {
+  animation: marquee-rtl 32s linear infinite;
+}
+
+.marquee-wrapper:hover .animate-marquee-rtl {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee-rtl {
+    animation: none;
+  }
+}
