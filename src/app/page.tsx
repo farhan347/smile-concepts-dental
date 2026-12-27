@@ -5,7 +5,6 @@ import {
   ArrowUpRight,
   CheckCircle2,
   Star,
-  Quote,
 } from "lucide-react";
 import { CLINIC_INFO } from "@/data/clinic";
 import { Reveal } from "@/components/reveal";
@@ -350,8 +349,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Testimonials */}
-      <section className="bg-soft-cream border-y border-border">
+      {/* Testimonials Bento Grid */}
+      <section className="relative overflow-hidden border-y border-border bg-gradient-to-br from-soft-teal/45 via-soft-cream to-soft-lime/45">
         <div className="mx-auto max-w-6xl px-5 sm:px-8 py-20 lg:py-24">
           <Reveal className="space-y-3 max-w-2xl mb-12">
             <p className="text-xs font-semibold uppercase tracking-[0.16em] text-primary">
@@ -366,37 +365,105 @@ export default function HomePage() {
             </p>
           </Reveal>
 
-          <div className="grid gap-5 md:grid-cols-2">
-            {CLINIC_INFO.testimonials.map((item, i) => (
-              <Reveal key={item.name} delay={i * 0.05}>
-                <figure className="flex h-full flex-col justify-between rounded-3xl border border-border bg-white p-7 sm:p-8">
-                  <div>
-                    <Quote className="h-6 w-6 text-accent-dark/70" />
-                    <blockquote className="mt-4 font-serif text-lg sm:text-xl leading-relaxed text-ink">
-                      &ldquo;{item.quote}&rdquo;
-                    </blockquote>
-                  </div>
-                  <figcaption className="mt-6 flex items-center justify-between pt-4 border-t border-border">
-                    <div>
-                      <p className="text-sm font-semibold text-ink">
-                        {item.name}
-                      </p>
-                      <p className="text-xs text-muted-foreground">
-                        {item.treatment}
-                      </p>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 lg:grid-flow-dense gap-5">
+            {CLINIC_INFO.testimonials.map((item, i) => {
+              const isDark = item.featured;
+              const placementClass =
+                i === 0
+                  ? "lg:col-start-1 lg:row-start-1 lg:row-span-2"
+                  : i === 1
+                    ? "lg:col-start-2 lg:row-start-1"
+                    : i === 2
+                      ? "lg:col-start-3 lg:row-start-1"
+                      : i === 3
+                        ? "lg:col-start-2 lg:row-start-2"
+                        : i === 4
+                          ? "lg:col-start-3 lg:row-start-2 lg:row-span-2"
+                          : i === 5
+                            ? "lg:col-start-1 lg:row-start-3"
+                            : "lg:col-start-2 lg:row-start-3";
+
+              return (
+                <Reveal
+                  key={item.name}
+                  delay={i * 0.04}
+                  className={placementClass}
+                >
+                  <figure
+                    className={
+                      isDark
+                        ? "flex h-full flex-col justify-between rounded-2xl bg-ink p-7 sm:p-8 text-white shadow-lg"
+                        : "flex h-full flex-col justify-between rounded-2xl border border-border/80 bg-white/95 backdrop-blur-xs p-6 shadow-xs transition-shadow hover:shadow-md"
+                    }
+                  >
+                    <div className="space-y-5">
+                      {isDark && (
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="inline-flex items-center gap-2 text-sm font-semibold tracking-tight text-white/90">
+                            <span className="h-2 w-2 rounded-full bg-accent" />
+                            {item.badge}
+                          </span>
+                          <div
+                            className="flex gap-0.5"
+                            aria-label="5 out of 5 stars"
+                          >
+                            {Array.from({ length: 5 }).map((_, starIdx) => (
+                              <Star
+                                key={starIdx}
+                                className="h-3.5 w-3.5 fill-accent text-accent"
+                              />
+                            ))}
+                          </div>
+                        </div>
+                      )}
+
+                      <blockquote
+                        className={
+                          isDark
+                            ? "font-serif text-xl sm:text-2xl leading-[1.35] text-white"
+                            : "text-sm sm:text-[15px] leading-relaxed text-ink/90"
+                        }
+                      >
+                        &ldquo;{item.quote}&rdquo;
+                      </blockquote>
                     </div>
-                    <div className="flex gap-0.5 text-accent-dark" aria-label="5 out of 5 stars">
-                      {Array.from({ length: 5 }).map((_, starIdx) => (
-                        <Star
-                          key={starIdx}
-                          className="h-3.5 w-3.5 fill-accent text-accent-dark"
-                        />
-                      ))}
-                    </div>
-                  </figcaption>
-                </figure>
-              </Reveal>
-            ))}
+
+                    <figcaption className="mt-7 flex items-end justify-between gap-4">
+                      <div>
+                        <p
+                          className={
+                            isDark
+                              ? "text-sm font-semibold text-white"
+                              : "text-sm font-semibold text-ink"
+                          }
+                        >
+                          {item.name}
+                        </p>
+                        <p
+                          className={
+                            isDark
+                              ? "text-xs text-white/65 mt-0.5"
+                              : "text-xs text-muted-foreground mt-0.5"
+                          }
+                        >
+                          {item.treatment}
+                        </p>
+                      </div>
+                      <span
+                        aria-hidden="true"
+                        className={
+                          isDark
+                            ? "inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-white/15 font-serif text-sm font-medium text-accent border border-white/15"
+                            : "inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-soft-teal font-serif text-xs font-semibold text-primary-dark"
+                        }
+                      >
+                        {item.initials}
+                      </span>
+                    </figcaption>
+                  </figure>
+                </Reveal>
+              );
+            })}
           </div>
         </div>
       </section>
