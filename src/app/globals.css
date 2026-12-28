@@ -1,50 +1,51 @@
 @import "tailwindcss";
 
 :root {
-  /* Smile Concepts brand palette (#0B968F teal + #9DCE23 lime)
-     with quiet warm-mineral neutrals and hairline borders */
-  --background: #f9faf8;
-  --foreground: #142221;
+  /* Sprintcart-inspired modern teal & stone palette tuned to Smile Concepts */
+  --background: #f7f7f6;
+  --foreground: #202120;
 
   --card: #ffffff;
-  --card-foreground: #142221;
+  --card-foreground: #202120;
 
   --popover: #ffffff;
-  --popover-foreground: #142221;
+  --popover-foreground: #202120;
 
-  /* Primary: Smile Concepts Teal */
-  --primary: #0b968f;
-  --primary-dark: #076c67;
+  /* Strong teal accent for primary actions & contrast */
+  --primary: #167f73;
+  --primary-dark: #11645b;
   --primary-foreground: #ffffff;
 
-  /* Deep editorial ink for primary structure & footer */
-  --ink: #0f2423;
-  --ink-foreground: #f4f7f6;
+  /* Bright Sprintcart teal for subtle accents & highlights */
+  --accent: #45b8aa;
+  --accent-dark: #167f73;
+  --accent-foreground: #ffffff;
 
-  /* Quiet surface ramp */
-  --secondary: #f1f4f3;
-  --secondary-foreground: #142221;
+  /* Deep charcoal ink for featured cards & footer */
+  --ink: #1e2422;
+  --ink-foreground: #f7f7f6;
 
-  --muted: #eef2f1;
-  --muted-foreground: #4f605e;
+  /* Quiet stone surface steps */
+  --secondary: #f0f0ef;
+  --secondary-foreground: #202120;
 
-  /* Signature accent: Smile Concepts Lime (used sparingly) */
-  --accent: #9dce23;
-  --accent-dark: #6f9612;
-  --accent-foreground: #142221;
+  --muted: #f0f0ef;
+  --muted-foreground: #686d6b;
 
-  /* Tinted soft panels (restrained saturation) */
-  --soft-teal: #eaf3f2;
-  --soft-lime: #f2f6e6;
-  --soft-cream: #f6f4ef;
-  --soft-sky: #eef3f5;
+  /* Soft architectural washes */
+  --soft-teal: #ddf3ef;
+  --soft-lime: #e3f5ec;
+  --soft-cream: #f0f0ef;
+  --soft-sky: #e8f1fb;
 
-  --destructive: #c0392b;
+  --destructive: #b83a3a;
   --destructive-foreground: #ffffff;
 
-  --border: rgba(20, 34, 33, 0.09);
-  --input: rgba(20, 34, 33, 0.12);
-  --ring: #0b968f;
+  --border: #e7e8e6;
+  --border-strong: #d8dcda;
+  --border-accent: #b8e4dc;
+  --input: #d8dcda;
+  --ring: #167f73;
 
   --radius: 0.75rem;
   --ease-unslop: cubic-bezier(0.22, 1, 0.36, 1);
@@ -73,31 +74,44 @@
   --color-soft-lime: var(--soft-lime);
   --color-soft-cream: var(--soft-cream);
   --color-soft-sky: var(--soft-sky);
+  --color-border-strong: var(--border-strong);
+  --color-border-accent: var(--border-accent);
   --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
 
+  /* Modern single-family geometric sans (Sprintcart-inspired) */
   --font-sans: var(--font-inter), "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-serif: var(--font-fraunces), "Fraunces", ui-serif, Georgia, serif;
+  --font-serif: var(--font-inter), "Inter", ui-sans-serif, system-ui, sans-serif;
 
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
+  --radius-sm: 0.5rem;
+  --radius-md: 0.625rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 0.75rem;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
 }
 
 h1,
 h2,
 h3,
 .font-display {
-  font-family: var(--font-fraunces), "Fraunces", ui-serif, Georgia, serif;
+  font-family: var(--font-inter), "Inter", ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: -0.025em;
+}
+
+/* Subtle architectural grid backdrop for Sprintcart-style Hero */
+.hero-grid-pattern {
+  background-image:
+    linear-gradient(to right, rgba(32, 33, 32, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(32, 33, 32, 0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
 }
 
 @keyframes marquee-rtl {

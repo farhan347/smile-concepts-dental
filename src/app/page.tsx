@@ -12,53 +12,71 @@ import { StickyServicesStack } from "@/components/sticky-services-stack";
 export default function HomePage() {
   return (
     <>
-      {/* Main Hero */}
+      {/* Sprintcart-inspired Architectural Hero with quiet team backdrop */}
       <section
         id="main-hero"
-        className="relative scroll-mt-20 bg-background"
+        className="relative scroll-mt-20 overflow-hidden border-b border-border bg-white"
       >
-        <div className="pt-16 pb-12 lg:pt-24 lg:pb-16">
+        {/* Supporting-actor team photo with seamless top & bottom dissolve */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none select-none absolute inset-x-0 top-0 h-[78%]"
+          style={{
+            WebkitMaskImage:
+              "linear-gradient(to bottom, rgba(0,0,0,0.45) 0%, black 22%, black 58%, transparent 100%)",
+            maskImage:
+              "linear-gradient(to bottom, rgba(0,0,0,0.45) 0%, black 22%, black 58%, transparent 100%)",
+          }}
+        >
+          <Image
+            src="/images/team-hd.jpg"
+            alt=""
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover object-[50%_24%] opacity-[0.42] grayscale-[12%]"
+          />
+        </div>
+        {/* Soft center veil keeping headline & CTAs crisp and readable */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 h-[78%] bg-[radial-gradient(ellipse_at_50%_40%,rgba(255,255,255,0.72)_0%,rgba(255,255,255,0.28)_52%,rgba(255,255,255,0.5)_100%)]"
+        />
+
+        <div className="relative z-10 pt-16 pb-12 lg:pt-24 lg:pb-16">
           <div className="mx-auto max-w-4xl px-5 sm:px-8 text-center">
             <Reveal className="flex flex-col items-center space-y-6">
-              <p className="text-sm text-muted-foreground">
-                Smile Concepts Dental Clinic · Est. {CLINIC_INFO.founded} ·{" "}
-                {CLINIC_INFO.neighborhood}
-              </p>
+              <div className="inline-flex items-center gap-2 rounded-xl border border-border-accent bg-soft-teal px-3.5 py-1.5 text-xs font-medium text-primary">
+                Est. {CLINIC_INFO.founded} · {CLINIC_INFO.neighborhood}
+              </div>
 
-              <h1 className="text-4xl font-medium leading-[1.06] tracking-[-0.025em] text-ink sm:text-5xl lg:text-[4rem] max-w-3xl">
-                Dentistry that feels{" "}
-                <span className="relative inline-block">
-                  <span className="relative z-10 text-primary-dark">calm</span>
-                  <span
-                    aria-hidden="true"
-                    className="absolute bottom-1 left-0 right-0 h-2.5 bg-accent/50 -z-0"
-                  />
-                </span>
-                , unhurried, and built around your comfort
+              <h1 className="text-4xl font-semibold leading-[1.06] tracking-[-0.03em] text-foreground sm:text-5xl lg:text-[3.75rem] max-w-3xl">
+                Modern dental care, built around{" "}
+                <span className="text-primary">comfort</span> and clarity
               </h1>
 
               <p className="text-base sm:text-lg leading-relaxed text-muted-foreground max-w-xl">
-                Multi-specialty dental care in Mumbai for smile makeovers,
-                dental implants, clear aligners, and gentle preventive hygiene.
+                Multi-specialty dentistry in Mumbai for smile makeovers, dental
+                implants, clear aligners, and gentle preventive hygiene.
               </p>
 
               <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
                 <Link
                   href="/services"
-                  className="inline-flex items-center gap-2 rounded-[10px] bg-primary px-6 py-3 text-sm font-medium text-white shadow-[0_1px_2px_rgba(0,0,0,0.06)] transition-[background-color,transform] duration-150 hover:bg-primary-dark active:scale-[0.98]"
+                  className="inline-flex items-center gap-2 rounded-xl bg-primary px-6 py-3 text-sm font-medium text-white shadow-[0_2px_8px_rgba(22,127,115,0.18)] transition-colors duration-150 hover:bg-primary-dark"
                 >
                   Explore treatments
                   <ArrowRight className="h-4 w-4" strokeWidth={1.6} />
                 </Link>
                 <Link
                   href="/about"
-                  className="inline-flex items-center gap-2 rounded-[10px] border border-border bg-white px-6 py-3 text-sm font-medium text-ink transition-colors duration-150 hover:bg-secondary"
+                  className="inline-flex items-center gap-2 rounded-xl border border-border-strong bg-white px-6 py-3 text-sm font-medium text-foreground transition-colors duration-150 hover:bg-secondary"
                 >
                   Meet the doctors
                 </Link>
               </div>
 
-              <p className="pt-2 text-xs text-muted-foreground tabular-nums">
+              <p className="pt-1 text-xs text-muted-foreground tabular-nums">
                 {CLINIC_INFO.rating.score} / 5.0 from {CLINIC_INFO.rating.count}{" "}
                 {CLINIC_INFO.rating.source} · 30+ specialist treatments
               </p>
@@ -70,13 +88,11 @@ export default function HomePage() {
       </section>
 
       {/* Press & Media Recognitions */}
-      <section className="border-y border-border bg-white">
+      <section className="border-b border-border bg-background">
         <div className="mx-auto max-w-6xl px-5 sm:px-8 py-12 lg:py-16">
           <div className="text-center space-y-2 mb-10">
-            <p className="text-xs font-medium text-primary-dark">
-              In the spotlight
-            </p>
-            <h2 className="font-serif text-2xl sm:text-3xl font-medium tracking-[-0.02em] text-ink">
+            <p className="text-xs font-medium text-primary">In the spotlight</p>
+            <h2 className="text-2xl sm:text-3xl font-semibold tracking-[-0.025em] text-foreground">
               Press &amp; media recognitions
             </h2>
             <p className="text-sm text-muted-foreground max-w-xl mx-auto">
@@ -122,8 +138,34 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Sticky Services Stack */}
+      {/* Services Interactive Switcher (no scroll trap) */}
       <StickyServicesStack />
+
+      {/* Who Are We Intro Statement */}
+      <section className="border-t border-border bg-white">
+        <div className="mx-auto max-w-6xl px-5 sm:px-8 py-20 lg:py-24">
+          <div className="grid gap-6 lg:grid-cols-12 items-start">
+            <Reveal className="lg:col-span-4 pt-2">
+              <p className="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground">
+                <span
+                  aria-hidden="true"
+                  className="h-1.5 w-1.5 rounded-full bg-primary"
+                />
+                Who are we?
+              </p>
+            </Reveal>
+
+            <Reveal delay={0.05} className="lg:col-span-8">
+              <h2 className="text-2xl sm:text-3xl lg:text-[2.5rem] font-normal leading-[1.22] tracking-[-0.025em] text-foreground max-w-3xl">
+                At Smile Concepts, we believe everyone deserves a confident
+                smile. Since {CLINIC_INFO.founded}, our Lokhandwala team has
+                combined modern techniques with a calm, gentle approach tailored
+                to every patient.
+              </h2>
+            </Reveal>
+          </div>
+        </div>
+      </section>
 
       {/* Static-Background Parallax Stats Band */}
       <section
@@ -132,7 +174,7 @@ export default function HomePage() {
       >
         <div aria-hidden="true" className="absolute inset-0 bg-ink/45" />
         <div className="relative z-10 mx-auto max-w-6xl px-5 sm:px-8 py-20 lg:py-24">
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 rounded-2xl border border-white/25 bg-white/95 p-6 sm:p-8 shadow-[0_8px_24px_rgba(0,0,0,0.08)]">
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 rounded-xl border border-white/25 bg-white/95 p-6 sm:p-8 shadow-[0_8px_24px_rgba(20,24,22,0.08)]">
             {CLINIC_INFO.stats.map((stat, i) => (
               <Reveal
                 key={stat.label}
@@ -141,7 +183,7 @@ export default function HomePage() {
               >
                 <AnimatedStat
                   value={stat.value}
-                  className="font-serif text-4xl sm:text-5xl font-medium text-ink tabular-nums"
+                  className="text-4xl sm:text-5xl font-semibold tracking-[-0.03em] text-foreground tabular-nums"
                 />
                 <p className="mt-2 text-sm text-muted-foreground">
                   {stat.label}
@@ -152,7 +194,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Interactive Clinic Room Tour (Order: 1 -> 3 -> 2 -> 4 -> 5 -> 6) */}
+      {/* ONLY scroll-driven tour on the page: Framed 6-room Clinic Walk-In (1 → 3 → 2 → 4 → 5 → 6) */}
       <ClinicWalkthrough />
 
       {/* Meet the Founders Preview */}
@@ -162,26 +204,24 @@ export default function HomePage() {
       >
         <Reveal className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
           <div className="space-y-2 max-w-2xl">
-            <p className="text-xs font-medium text-primary-dark">
-              Lead specialists
-            </p>
-            <h2 className="text-3xl sm:text-4xl font-medium tracking-[-0.02em] text-ink">
+            <p className="text-xs font-medium text-primary">Lead specialists</p>
+            <h2 className="text-3xl sm:text-[2.5rem] font-semibold tracking-[-0.025em] text-foreground">
               Led by doctors who listen first
             </h2>
           </div>
           <Link
             href="/about"
-            className="inline-flex items-center gap-1.5 text-sm font-medium text-primary-dark hover:text-ink transition-colors duration-150 shrink-0"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-border-strong bg-white px-4 py-2 text-sm font-medium text-foreground transition-colors duration-150 hover:bg-secondary shrink-0"
           >
             Our full story
-            <ArrowUpRight className="h-4 w-4" strokeWidth={1.6} />
+            <ArrowUpRight className="h-4 w-4 text-primary" strokeWidth={1.6} />
           </Link>
         </Reveal>
 
-        <div className="grid gap-6 md:grid-cols-2">
+        <div className="grid gap-5 md:grid-cols-2">
           {CLINIC_INFO.founders.map((doc, i) => (
             <Reveal key={doc.name} delay={i * 0.06}>
-              <div className="flex flex-col sm:flex-row gap-6 rounded-2xl border border-border bg-white p-5 sm:p-6 transition-colors duration-150 hover:border-ink/20">
+              <div className="flex flex-col sm:flex-row gap-6 rounded-xl border border-border bg-white p-5 sm:p-6 shadow-[0_2px_8px_rgba(20,24,22,0.035)] transition-colors duration-150 hover:border-border-strong">
                 <div className="sm:w-44 shrink-0 overflow-hidden rounded-xl bg-secondary">
                   <Image
                     src={doc.image}
@@ -193,10 +233,10 @@ export default function HomePage() {
                 </div>
                 <div className="flex flex-col justify-between py-1">
                   <div>
-                    <p className="text-xs font-medium text-primary-dark">
+                    <span className="inline-flex rounded-lg border border-border-accent bg-soft-teal px-2.5 py-1 text-xs font-medium text-primary">
                       {doc.role}
-                    </p>
-                    <h3 className="mt-2 text-2xl font-medium text-ink">
+                    </span>
+                    <h3 className="mt-3 text-xl font-semibold tracking-[-0.02em] text-foreground">
                       {doc.name}
                     </h3>
                     <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
@@ -205,7 +245,7 @@ export default function HomePage() {
                   </div>
                   <Link
                     href="/about"
-                    className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-ink hover:text-primary-dark transition-colors duration-150"
+                    className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-primary hover:text-primary-dark transition-colors duration-150"
                   >
                     Read profile
                     <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.6} />
@@ -218,13 +258,11 @@ export default function HomePage() {
       </section>
 
       {/* Patient Stories Bento Grid */}
-      <section className="border-y border-border bg-secondary/60">
+      <section className="border-y border-border bg-white">
         <div className="mx-auto max-w-6xl px-5 sm:px-8 py-20 lg:py-24">
           <Reveal className="space-y-2 max-w-2xl mb-12">
-            <p className="text-xs font-medium text-primary-dark">
-              Patient stories
-            </p>
-            <h2 className="text-3xl sm:text-4xl font-medium tracking-[-0.02em] text-ink">
+            <p className="text-xs font-medium text-primary">Patient stories</p>
+            <h2 className="text-3xl sm:text-[2.5rem] font-semibold tracking-[-0.025em] text-foreground">
               Trusted by families across Mumbai and beyond
             </h2>
             <p className="text-xs text-muted-foreground">
@@ -260,14 +298,14 @@ export default function HomePage() {
                   <figure
                     className={
                       isDark
-                        ? "flex h-full flex-col justify-between rounded-2xl bg-ink p-7 text-white"
-                        : "flex h-full flex-col justify-between rounded-2xl border border-border bg-white p-6"
+                        ? "flex h-full flex-col justify-between rounded-xl bg-ink p-7 text-white"
+                        : "flex h-full flex-col justify-between rounded-xl border border-border bg-background p-6"
                     }
                   >
                     <div className="space-y-5">
                       {isDark && (
                         <div className="flex items-center justify-between gap-2">
-                          <span className="text-xs font-medium text-white/80">
+                          <span className="text-xs font-medium text-accent">
                             {item.badge}
                           </span>
                           <div
@@ -287,8 +325,8 @@ export default function HomePage() {
                       <blockquote
                         className={
                           isDark
-                            ? "font-serif text-xl sm:text-2xl leading-[1.35] text-white"
-                            : "text-sm sm:text-[15px] leading-relaxed text-ink/90"
+                            ? "text-xl sm:text-2xl font-medium leading-[1.35] tracking-[-0.015em] text-white"
+                            : "text-sm sm:text-[15px] leading-relaxed text-foreground/90"
                         }
                       >
                         &ldquo;{item.quote}&rdquo;
@@ -301,7 +339,7 @@ export default function HomePage() {
                           className={
                             isDark
                               ? "text-sm font-medium text-white"
-                              : "text-sm font-medium text-ink"
+                              : "text-sm font-medium text-foreground"
                           }
                         >
                           {item.name}
@@ -320,8 +358,8 @@ export default function HomePage() {
                         aria-hidden="true"
                         className={
                           isDark
-                            ? "inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px] bg-white/12 font-serif text-xs font-medium text-accent border border-white/10"
-                            : "inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] bg-secondary font-serif text-xs font-medium text-muted-foreground"
+                            ? "inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-white/10 text-xs font-semibold text-accent border border-white/10"
+                            : "inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-soft-teal text-xs font-semibold text-primary border border-border-accent"
                         }
                       >
                         {item.initials}
@@ -338,8 +376,8 @@ export default function HomePage() {
       {/* FAQ */}
       <section className="mx-auto max-w-4xl px-5 sm:px-8 py-20 lg:py-24">
         <Reveal className="text-center space-y-2 mb-12">
-          <p className="text-xs font-medium text-primary-dark">FAQ</p>
-          <h2 className="text-3xl sm:text-4xl font-medium tracking-[-0.02em] text-ink">
+          <p className="text-xs font-medium text-primary">FAQ</p>
+          <h2 className="text-3xl sm:text-[2.5rem] font-semibold tracking-[-0.025em] text-foreground">
             Common questions
           </h2>
         </Reveal>
@@ -348,16 +386,16 @@ export default function HomePage() {
         </Reveal>
       </section>
 
-      {/* Quiet Editorial CTA Band */}
+      {/* Architectural Dark CTA Band */}
       <section className="mx-auto max-w-6xl px-5 sm:px-8 pb-20">
         <Reveal>
-          <div className="rounded-2xl bg-ink px-7 py-12 sm:px-12 sm:py-14 text-white">
+          <div className="rounded-xl bg-ink px-7 py-12 sm:px-12 sm:py-14 text-white">
             <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-8">
               <div className="space-y-3 max-w-2xl">
-                <h2 className="text-3xl sm:text-4xl font-medium tracking-[-0.02em] text-white">
+                <h2 className="text-3xl sm:text-4xl font-semibold tracking-[-0.025em] text-white">
                   Planning a visit to Lokhandwala
                 </h2>
-                <p className="text-base text-white/80 leading-relaxed">
+                <p className="text-base text-white/75 leading-relaxed">
                   Find our clinic directions, phone numbers, and timings on the
                   Contact page.
                 </p>
@@ -365,10 +403,10 @@ export default function HomePage() {
               <div className="flex flex-wrap gap-3 shrink-0">
                 <Link
                   href="/contact"
-                  className="inline-flex items-center gap-2 rounded-[10px] bg-accent px-6 py-3 text-sm font-medium text-ink transition-colors duration-150 hover:bg-white"
+                  className="inline-flex items-center gap-2 rounded-xl bg-accent px-6 py-3 text-sm font-semibold text-ink transition-colors duration-150 hover:bg-white"
                 >
                   Clinic location &amp; info
-                  <ArrowRight className="h-4 w-4" strokeWidth={1.6} />
+                  <ArrowRight className="h-4 w-4" strokeWidth={1.8} />
                 </Link>
               </div>
             </div>

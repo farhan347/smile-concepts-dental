@@ -13,7 +13,7 @@ export function FaqAccordion({ items }: { items: readonly FaqItem[] }) {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <div className="divide-y divide-border rounded-3xl border border-border bg-card overflow-hidden">
+    <div className="divide-y divide-border rounded-xl border border-border bg-card overflow-hidden shadow-[0_2px_8px_rgba(20,24,22,0.035)]">
       {items.map((item, idx) => {
         const isOpen = openIndex === idx;
         return (

@@ -1,17 +1,18 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
+import { ArrowRight, ArrowUpRight, Check } from "lucide-react";
 import { CLINIC_INFO } from "@/data/clinic";
 import { cn } from "@/lib/utils";
 
 const SERVICE_MEDIA: Record<string, { tag: string; src: string; alt: string }> = {
   cosmetic: {
     tag: "Cosmetic",
-    src: "/images/services/cosmetic.jpg",
-    alt: "Bright natural smile makeover and porcelain veneers",
+    src: "/images/services/cosmetic-crown.jpg",
+    alt: "Precision porcelain dental crown and ceramic restoration model",
   },
   implants: {
     tag: "Implants",
@@ -37,271 +38,164 @@ const SERVICE_MEDIA: Record<string, { tag: string; src: string; alt: string }> =
 
 export function StickyServicesStack() {
   const categories = CLINIC_INFO.serviceCategories;
-  const count = categories.length;
-
-  const stageRef = useRef<HTMLDivElement>(null);
-  const stickyRef = useRef<HTMLDivElement>(null);
-  const viewportRef = useRef<HTMLDivElement>(null);
-  const trackRef = useRef<HTMLDivElement>(null);
-  const cardsRef = useRef<Array<HTMLElement | null>>([]);
-
   const [active, setActive] = useState(0);
-  const activeRef = useRef(0);
-  activeRef.current = active;
-
-  const positionText = (immediate = false) => {
-    const card = cardsRef.current[activeRef.current];
-    const viewport = viewportRef.current;
-    const track = trackRef.current;
-    if (!card || !viewport || !track) return;
-
-    const shift =
-      window.innerWidth < 1024
-        ? -card.offsetTop
-        : viewport.clientHeight / 2 - card.offsetTop - card.offsetHeight / 2;
-
-    if (immediate) track.style.transition = "none";
-    track.style.transform = `translate3d(0, ${shift}px, 0)`;
-    if (immediate) {
-      void track.offsetHeight;
-      track.style.transition = "";
-    }
-  };
-
-  useLayoutEffect(() => {
-    const viewport = viewportRef.current;
-    const track = trackRef.current;
-    if (!viewport || !track) return;
-
-    const measure = () => positionText(true);
-    const ro = new ResizeObserver(measure);
-    ro.observe(viewport);
-    ro.observe(track);
-    if (document.fonts?.ready) {
-      document.fonts.ready.then(measure);
-    }
-    measure();
-
-    return () => ro.disconnect();
-  }, []);
-
-  useEffect(() => {
-    positionText();
-  }, [active]);
-
-  useEffect(() => {
-    let frame = 0;
-
-    const update = () => {
-      frame = 0;
-      const stage = stageRef.current;
-      const sticky = stickyRef.current;
-      if (!stage || !sticky) return;
-
-      const r = stage.getBoundingClientRect();
-      const top = parseFloat(getComputedStyle(sticky).top) || 0;
-      const range = Math.max(1, r.height - sticky.offsetHeight);
-      const progress = Math.min(1, Math.max(0, (top - r.top) / range));
-      const next = Math.min(count - 1, Math.floor(progress * count));
-      setActive(next);
-    };
-
-    const onScroll = () => {
-      if (!frame) frame = requestAnimationFrame(update);
-    };
-
-    update();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-      cancelAnimationFrame(frame);
-    };
-  }, [count]);
-
-  const jumpTo = (idx: number) => {
-    const stage = stageRef.current;
-    const sticky = stickyRef.current;
-    if (!stage || !sticky) return;
-
-    const r = stage.getBoundingClientRect();
-    const stickyTop = parseFloat(getComputedStyle(sticky).top) || 0;
-    const stageDocTop = window.scrollY + r.top;
-    const range = Math.max(1, stage.offsetHeight - sticky.offsetHeight);
-    const targetProgress = (idx + 0.5) / count;
-
-    window.scrollTo({
-      top: stageDocTop - stickyTop + range * targetProgress,
-      behavior: "smooth",
-    });
-  };
+  const current = categories[active];
+  const currentMedia = SERVICE_MEDIA[current.slug] ?? SERVICE_MEDIA.specialized;
 
   return (
     <section className="mx-auto max-w-6xl px-5 sm:px-8 py-20 lg:py-24">
       {/* Section Header */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
         <div className="space-y-2 max-w-2xl">
-          <p className="text-xs font-medium text-primary-dark">
+          <p className="text-xs font-medium text-primary">
             Multi-specialty care
           </p>
-          <h2 className="text-3xl sm:text-4xl font-medium tracking-[-0.02em] text-ink">
-            Treatments under one quiet roof
+          <h2 className="text-3xl sm:text-[2.5rem] font-semibold leading-[1.12] tracking-[-0.025em] text-foreground">
+            Connected treatments under one roof
           </h2>
+          <p className="text-sm sm:text-base text-muted-foreground">
+            Select a specialty to preview procedures, care focus, and studio
+            capabilities.
+          </p>
         </div>
         <Link
           href="/services"
-          className="inline-flex items-center gap-1.5 text-sm font-medium text-primary-dark hover:text-ink transition-colors duration-150 shrink-0"
+          className="inline-flex items-center gap-1.5 rounded-xl border border-border-strong bg-white px-4 py-2 text-sm font-medium text-foreground transition-colors duration-150 hover:bg-secondary shrink-0"
         >
           View all treatments
-          <ArrowUpRight className="h-4 w-4" strokeWidth={1.6} />
+          <ArrowUpRight className="h-4 w-4 text-primary" strokeWidth={1.6} />
         </Link>
       </div>
 
-      {/* Scroll-Driven Dual-Pane Scene (Recurly Launch functionality in Smile Concepts theme) */}
-      <div ref={stageRef} className="relative h-[320vh] sm:h-[340vh]">
-        <div
-          ref={stickyRef}
-          className="sticky top-24 rounded-2xl border border-border bg-white p-5 sm:p-8 lg:p-10 shadow-[0_8px_30px_rgba(15,36,35,0.05)]"
-        >
-          <div className="grid gap-8 lg:grid-cols-12 lg:gap-12 items-center">
-            {/* Left: Crossfading real dental photo frame */}
-            <div className="lg:col-span-6">
-              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl border border-border bg-secondary">
-                {categories.map((cat, i) => {
-                  const media =
-                    SERVICE_MEDIA[cat.slug] ?? SERVICE_MEDIA.specialized;
-                  const isActive = active === i;
-                  return (
-                    <div
-                      key={cat.slug}
-                      aria-hidden={!isActive}
-                      className={cn(
-                        "absolute inset-0 transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]",
-                        isActive
-                          ? "opacity-100 scale-100"
-                          : "opacity-0 scale-[1.03] pointer-events-none"
-                      )}
-                    >
-                      <Image
-                        src={media.src}
-                        alt={isActive ? media.alt : ""}
-                        fill
-                        priority={i === 0}
-                        sizes="(max-width: 1024px) 100vw, 48vw"
-                        className="object-cover"
-                      />
-                    </div>
-                  );
-                })}
+      {/* Architectural Sprintcart-style Interactive Switcher (no scroll trap) */}
+      <div className="grid gap-5 lg:grid-cols-12 items-stretch">
+        {/* Left: Specialty selector list */}
+        <div className="lg:col-span-5 flex flex-col gap-2.5" role="tablist" aria-label="Dental specialties">
+          {categories.map((cat, i) => {
+            const isActive = i === active;
+            const media = SERVICE_MEDIA[cat.slug] ?? SERVICE_MEDIA.specialized;
 
-                {/* Quiet step pill */}
-                <div className="absolute left-3.5 top-3.5 rounded-[8px] border border-white/25 bg-ink/70 px-2.5 py-1 text-[11px] font-medium text-white backdrop-blur-xs tabular-nums">
-                  0{active + 1} / 0{count} ·{" "}
-                  {(SERVICE_MEDIA[categories[active].slug] ?? SERVICE_MEDIA.specialized).tag}
-                </div>
-              </div>
-            </div>
-
-            {/* Right: Gliding vertical text viewport */}
-            <div className="lg:col-span-6 flex flex-col">
-              <div
-                ref={viewportRef}
-                className="relative h-[220px] sm:h-[260px] lg:h-[380px] overflow-hidden"
-                style={{
-                  WebkitMaskImage:
-                    "linear-gradient(to bottom, transparent, black 16%, black 84%, transparent)",
-                  maskImage:
-                    "linear-gradient(to bottom, transparent, black 16%, black 84%, transparent)",
-                }}
+            return (
+              <button
+                key={cat.slug}
+                type="button"
+                role="tab"
+                aria-selected={isActive}
+                onClick={() => setActive(i)}
+                className={cn(
+                  "flex w-full items-center justify-between gap-4 rounded-xl border px-5 py-4 text-left transition-colors duration-150",
+                  isActive
+                    ? "border-border-accent bg-soft-teal text-foreground shadow-[0_2px_8px_rgba(20,24,22,0.035)]"
+                    : "border-border bg-white text-muted-foreground hover:border-border-strong hover:text-foreground"
+                )}
               >
-                <div
-                  ref={trackRef}
-                  className="will-change-transform transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
-                >
-                  {categories.map((cat, i) => {
-                    const isActive = active === i;
-                    const dist = Math.abs(active - i);
-                    const opacity = isActive ? 1 : dist === 1 ? 0.3 : 0.1;
-                    const media =
-                      SERVICE_MEDIA[cat.slug] ?? SERVICE_MEDIA.specialized;
-
-                    return (
-                      <article
-                        key={cat.slug}
-                        ref={(el) => {
-                          cardsRef.current[i] = el;
-                        }}
-                        style={{ opacity }}
-                        className="py-5 sm:py-6 transition-opacity duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
-                      >
-                        <button
-                          type="button"
-                          onClick={() => jumpTo(i)}
-                          className="w-full text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-lg"
-                        >
-                          <p className="text-xs font-medium text-primary-dark tabular-nums">
-                            0{i + 1} · {media.tag}
-                          </p>
-                          <h3 className="mt-2 font-serif text-2xl sm:text-3xl font-medium tracking-[-0.02em] text-ink">
-                            {cat.title}
-                          </h3>
-                        </button>
-
-                        <p className="mt-3 text-sm sm:text-base leading-relaxed text-muted-foreground max-w-md">
-                          {cat.short}
-                        </p>
-
-                        <div
-                          className={cn(
-                            "mt-4 flex flex-wrap items-center gap-5",
-                            !isActive && "pointer-events-none"
-                          )}
-                        >
-                          <span className="text-xs text-muted-foreground tabular-nums">
-                            {cat.treatments.length} procedures
-                          </span>
-                          <Link
-                            href={`/services#${cat.slug}`}
-                            tabIndex={isActive ? 0 : -1}
-                            className="inline-flex items-center gap-1.5 text-sm font-medium text-primary-dark hover:text-ink transition-colors duration-150"
-                          >
-                            Explore treatments
-                            <ArrowRight className="h-4 w-4" strokeWidth={1.6} />
-                          </Link>
-                        </div>
-                      </article>
-                    );
-                  })}
-                </div>
-              </div>
-
-              {/* Clickable step rail */}
-              <div className="mt-4 flex flex-wrap items-center gap-1.5 border-t border-border pt-4">
-                {categories.map((cat, i) => {
-                  const media =
-                    SERVICE_MEDIA[cat.slug] ?? SERVICE_MEDIA.specialized;
-                  const isActive = active === i;
-                  return (
-                    <button
-                      key={cat.slug}
-                      type="button"
-                      onClick={() => jumpTo(i)}
+                <div className="min-w-0">
+                  <div className="flex items-center gap-2">
+                    <span
                       className={cn(
-                        "rounded-[8px] px-2.5 py-1 text-[11px] font-medium transition-colors duration-150 tabular-nums",
-                        isActive
-                          ? "bg-ink text-white"
-                          : "bg-secondary text-muted-foreground hover:text-ink"
+                        "text-xs font-medium tabular-nums",
+                        isActive ? "text-primary" : "text-muted-foreground"
                       )}
                     >
-                      0{i + 1} {media.tag}
-                    </button>
-                  );
-                })}
+                      0{i + 1}
+                    </span>
+                    <span className="text-[11px] font-medium text-muted-foreground">
+                      {media.tag}
+                    </span>
+                  </div>
+                  <p
+                    className={cn(
+                      "mt-1 truncate text-base font-medium",
+                      isActive ? "text-foreground" : "text-foreground/85"
+                    )}
+                  >
+                    {cat.title}
+                  </p>
+                </div>
+
+                <span
+                  className={cn(
+                    "inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border text-xs transition-colors duration-150",
+                    isActive
+                      ? "border-primary/25 bg-white text-primary"
+                      : "border-border bg-secondary text-muted-foreground"
+                  )}
+                >
+                  <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.8} />
+                </span>
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Right: Crisp 12px live preview panel */}
+        <div className="lg:col-span-7 flex flex-col justify-between rounded-xl border border-border bg-white p-5 sm:p-7 shadow-[0_2px_8px_rgba(20,24,22,0.035)]">
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={current.slug}
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -6 }}
+              transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+              className="flex h-full flex-col justify-between gap-6"
+            >
+              <div className="relative aspect-[16/9] w-full overflow-hidden rounded-lg border border-border bg-secondary">
+                <Image
+                  src={currentMedia.src}
+                  alt={currentMedia.alt}
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 55vw"
+                  className="object-cover"
+                />
               </div>
-            </div>
-          </div>
+
+              <div className="space-y-4">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="inline-flex items-center rounded-lg border border-border-accent bg-soft-teal px-2.5 py-1 text-xs font-medium text-primary">
+                    {currentMedia.tag}
+                  </span>
+                  <span className="text-xs text-muted-foreground tabular-nums">
+                    {current.treatments.length} specialized procedures
+                  </span>
+                </div>
+
+                <div>
+                  <h3 className="text-2xl font-semibold tracking-[-0.02em] text-foreground">
+                    {current.title}
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                    {current.short}
+                  </p>
+                </div>
+
+                {/* Quick procedure checklist */}
+                <ul className="grid gap-2 sm:grid-cols-2 pt-2 border-t border-border">
+                  {current.treatments.map((t) => (
+                    <li
+                      key={t.name}
+                      className="flex items-center gap-2 text-xs sm:text-sm text-foreground/90"
+                    >
+                      <Check
+                        className="h-3.5 w-3.5 text-primary shrink-0"
+                        strokeWidth={2}
+                      />
+                      <span className="truncate">{t.name}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                <div className="pt-2">
+                  <Link
+                    href={`/services#${current.slug}`}
+                    className="inline-flex items-center gap-2 rounded-xl bg-primary px-5 py-2.5 text-sm font-medium text-white transition-colors duration-150 hover:bg-primary-dark"
+                  >
+                    Explore {currentMedia.tag.toLowerCase()} care
+                    <ArrowRight className="h-4 w-4" strokeWidth={1.6} />
+                  </Link>
+                </div>
+              </div>
+            </motion.div>
+          </AnimatePresence>
         </div>
       </div>
     </section>
