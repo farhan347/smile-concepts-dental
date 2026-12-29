@@ -18,6 +18,29 @@ export const metadata: Metadata = {
   },
   description:
     "Modern boutique multi-specialty dental clinic in Lokhandwala Complex, Andheri West, Mumbai. Smile makeovers, dental implants, Invisalign & gentle preventive care since 2011.",
+  openGraph: {
+    title: "Smile Concepts Dental Clinic | Andheri West, Mumbai",
+    description:
+      "Multi-specialty dental care for smile makeovers, implants, clear aligners, and gentle preventive hygiene in Lokhandwala, Mumbai.",
+    type: "website",
+    locale: "en_IN",
+    siteName: "Smile Concepts Dental Clinic",
+    images: [
+      {
+        url: "/images/team-hd.jpg",
+        width: 1248,
+        height: 832,
+        alt: "Smile Concepts Dental Clinic Team in Mumbai",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Smile Concepts Dental Clinic | Andheri West, Mumbai",
+    description:
+      "Boutique multi-specialty dental care in Lokhandwala, Mumbai since 2011.",
+    images: ["/images/team-hd.jpg"],
+  },
 };
 
 export default function RootLayout({

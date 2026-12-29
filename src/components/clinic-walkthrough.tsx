@@ -149,7 +149,7 @@ export function ClinicWalkthrough() {
             <nav
               ref={navRef}
               aria-label="Clinic rooms"
-              className="lg:sticky lg:top-28 flex lg:flex-col gap-1.5 overflow-x-auto no-scrollbar"
+              className="lg:sticky lg:top-28 flex lg:flex-col gap-2 overflow-x-auto no-scrollbar"
             >
               {ROOMS.map((room) => {
                 const isActive = room.id === activeId;
@@ -162,7 +162,7 @@ export function ClinicWalkthrough() {
                     type="button"
                     onClick={() => scrollToRoom(room.id)}
                     className={cn(
-                      "group flex items-center gap-2.5 rounded-lg px-3 py-2 text-left text-sm transition-colors duration-150 whitespace-nowrap shrink-0",
+                      "group flex min-h-[40px] items-center gap-2.5 rounded-lg px-3 py-2 text-left text-sm transition-colors duration-150 whitespace-nowrap shrink-0",
                       isActive
                         ? "font-medium text-foreground bg-soft-teal border border-border-accent lg:border-transparent lg:bg-transparent"
                         : "font-normal text-muted-foreground border border-transparent hover:text-foreground"
