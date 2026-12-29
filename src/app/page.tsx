@@ -6,7 +6,7 @@ import { Reveal } from "@/components/reveal";
 import { FaqAccordion } from "@/components/faq-accordion";
 import { AnimatedStat } from "@/components/animated-stat";
 import { ClinicWalkthrough } from "@/components/clinic-walkthrough";
-import { PatientMarquee } from "@/components/patient-marquee";
+import { SmilesCollage } from "@/components/smiles-collage";
 import { StickyServicesStack } from "@/components/sticky-services-stack";
 
 export default function HomePage() {
@@ -83,7 +83,7 @@ export default function HomePage() {
             </Reveal>
           </div>
 
-          <PatientMarquee />
+          <SmilesCollage />
         </div>
       </section>
 

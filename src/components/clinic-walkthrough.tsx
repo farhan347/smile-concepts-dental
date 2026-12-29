@@ -76,12 +76,13 @@ const ROOMS: ClinicRoom[] = [
 export function ClinicWalkthrough() {
   const [activeId, setActiveId] = useState(ROOMS[0].id);
   const sectionRefs = useRef<Record<string, HTMLElement | null>>({});
+  const navRef = useRef<HTMLElement>(null);
+  const tabRefs = useRef<Record<string, HTMLButtonElement | null>>({});
   const reducedMotion = useReducedMotion() ?? false;
 
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
-        // Pick the visible section closest to upper viewport focus
         const visible = entries
           .filter((e) => e.isIntersecting)
           .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
@@ -90,7 +91,7 @@ export function ClinicWalkthrough() {
         }
       },
       {
-        rootMargin: "-25% 0px -55% 0px",
+        rootMargin: "-30% 0px -50% 0px",
         threshold: 0,
       }
     );
@@ -102,6 +103,17 @@ export function ClinicWalkthrough() {
 
     return () => observer.disconnect();
   }, []);
+
+  // Keep the active room pill centered inside the mobile sticky horizontal bar
+  useEffect(() => {
+    const nav = navRef.current;
+    const btn = tabRefs.current[activeId];
+    if (!nav || !btn || window.innerWidth >= 1024) return;
+
+    const targetLeft =
+      btn.offsetLeft - nav.clientWidth / 2 + btn.offsetWidth / 2;
+    nav.scrollTo({ left: Math.max(0, targetLeft), behavior: "smooth" });
+  }, [activeId]);
 
   const scrollToRoom = (id: string) => {
     const el = sectionRefs.current[id];
@@ -132,24 +144,28 @@ export function ClinicWalkthrough() {
 
         {/* Sticky Sidebar Rail + Natural Scrolling Chapters */}
         <div className="grid lg:grid-cols-12 gap-0">
-          {/* Left sticky navigation rail */}
-          <aside className="lg:col-span-3 lg:border-r lg:border-border lg:pr-6 pt-8 lg:pt-10">
+          {/* Left sticky navigation rail (sticky horizontal bar on mobile/tablet too) */}
+          <aside className="sticky top-20 z-20 -mx-5 px-5 sm:-mx-8 sm:px-8 py-3 bg-background/95 backdrop-blur-sm border-b border-border lg:static lg:z-auto lg:mx-0 lg:px-0 lg:py-0 lg:bg-transparent lg:backdrop-blur-none lg:border-b-0 lg:border-r lg:border-border lg:pr-6 lg:pt-10 lg:col-span-3">
             <nav
+              ref={navRef}
               aria-label="Clinic rooms"
-              className="lg:sticky lg:top-28 flex lg:flex-col gap-1.5 overflow-x-auto no-scrollbar pb-4 lg:pb-0"
+              className="lg:sticky lg:top-28 flex lg:flex-col gap-1.5 overflow-x-auto no-scrollbar"
             >
               {ROOMS.map((room) => {
                 const isActive = room.id === activeId;
                 return (
                   <button
                     key={room.id}
+                    ref={(el) => {
+                      tabRefs.current[room.id] = el;
+                    }}
                     type="button"
                     onClick={() => scrollToRoom(room.id)}
                     className={cn(
-                      "group flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-sm transition-colors duration-150 whitespace-nowrap shrink-0",
+                      "group flex items-center gap-2.5 rounded-lg px-3 py-2 text-left text-sm transition-colors duration-150 whitespace-nowrap shrink-0",
                       isActive
-                        ? "font-medium text-foreground bg-soft-teal/60 lg:bg-transparent"
-                        : "font-normal text-muted-foreground hover:text-foreground"
+                        ? "font-medium text-foreground bg-soft-teal border border-border-accent lg:border-transparent lg:bg-transparent"
+                        : "font-normal text-muted-foreground border border-transparent hover:text-foreground"
                     )}
                   >
                     <span
@@ -188,7 +204,7 @@ export function ClinicWalkthrough() {
                   duration: 0.45,
                   ease: [0.22, 1, 0.36, 1],
                 }}
-                className="scroll-mt-24 py-10 lg:py-12 first:pt-8 lg:first:pt-10 last:pb-4 space-y-6"
+                className="scroll-mt-36 lg:scroll-mt-24 py-10 lg:py-12 first:pt-8 lg:first:pt-10 last:pb-4 space-y-6"
               >
                 {/* Chapter header row */}
                 <div className="flex flex-col md:flex-row md:items-start justify-between gap-4">

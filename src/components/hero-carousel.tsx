@@ -72,7 +72,7 @@ export function HeroCarousel({
 
   return (
     <div
-      className="group relative overflow-hidden rounded-[2rem] border border-border bg-soft-cream shadow-lg shadow-primary/5"
+      className="group relative overflow-hidden rounded-xl border border-border bg-card shadow-[0_4px_20px_rgba(20,24,22,0.06)]"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       role="region"
@@ -113,7 +113,7 @@ export function HeroCarousel({
               type="button"
               onClick={() => goTo(index - 1)}
               aria-label="Previous slide"
-              className="absolute left-3 top-1/2 -translate-y-1/2 inline-flex h-9 w-9 items-center justify-center rounded-full bg-white/85 text-ink backdrop-blur-sm shadow-sm opacity-0 transition-opacity group-hover:opacity-100 focus:opacity-100 hover:bg-white"
+              className="absolute left-3 top-1/2 -translate-y-1/2 inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-white/90 text-foreground backdrop-blur-sm shadow-sm opacity-0 transition-opacity duration-150 group-hover:opacity-100 focus:opacity-100 hover:bg-white"
             >
               <ChevronLeft className="h-4 w-4" />
             </button>
@@ -121,7 +121,7 @@ export function HeroCarousel({
               type="button"
               onClick={() => goTo(index + 1)}
               aria-label="Next slide"
-              className="absolute right-3 top-1/2 -translate-y-1/2 inline-flex h-9 w-9 items-center justify-center rounded-full bg-white/85 text-ink backdrop-blur-sm shadow-sm opacity-0 transition-opacity group-hover:opacity-100 focus:opacity-100 hover:bg-white"
+              className="absolute right-3 top-1/2 -translate-y-1/2 inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-white/90 text-foreground backdrop-blur-sm shadow-sm opacity-0 transition-opacity duration-150 group-hover:opacity-100 focus:opacity-100 hover:bg-white"
             >
               <ChevronRight className="h-4 w-4" />
             </button>
@@ -130,7 +130,7 @@ export function HeroCarousel({
 
         {/* Dot indicators */}
         {count > 1 && (
-          <div className="absolute bottom-4 right-4 flex items-center gap-1.5">
+          <div className="absolute bottom-3.5 left-1/2 -translate-x-1/2 flex items-center gap-1.5 rounded-lg bg-ink/45 px-2.5 py-1.5 backdrop-blur-xs">
             {slides.map((slide, i) => {
               const active = i === index;
               return (
@@ -141,10 +141,10 @@ export function HeroCarousel({
                   aria-label={`Go to slide ${i + 1}`}
                   aria-current={active ? "true" : undefined}
                   className={cn(
-                    "h-2 rounded-full transition-all duration-300",
+                    "h-2 rounded-full transition-[width,background-color] duration-200",
                     active
-                      ? "w-5 bg-accent shadow-xs"
-                      : "w-2 bg-white/75 hover:bg-white"
+                      ? "w-5 bg-accent"
+                      : "w-2 bg-white/65 hover:bg-white"
                   )}
                 />
               );
